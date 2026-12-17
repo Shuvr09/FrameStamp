@@ -1,0 +1,72 @@
+@theme static {
+  --font-sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --text-title: clamp(1.65rem, 1.25rem + 1.25vw, 2.125rem);
+  --text-title--line-height: 1.2;
+  --text-heading: clamp(1rem, 0.94rem + 0.25vw, 1.125rem);
+  --text-heading--line-height: 1.35;
+  --text-body: 0.875rem;
+  --text-label: 0.8125rem;
+  --text-caption: 0.75rem;
+  --spacing: 0.25rem;
+  --radius-control: 0.5rem;
+  --radius-panel: 0.875rem;
+  --radius-pill: 999px;
+  --shadow-panel: 0 1px 2px rgb(0 0 0 / 0.08);
+  --shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.24);
+  --color-background: #111318;
+  --color-surface: #1c1f26;
+  --color-inset: #15181e;
+  --color-raised: #292d37;
+  --color-line: #30343e;
+  --color-control: #777e90;
+  --color-foreground: #edeef2;
+  --color-muted: #9ca3af;
+  --color-primary: #8b5cf6;
+  --color-focus: #ba9bff;
+  --color-action: #7544d9;
+  --color-action-hover: #6736c3;
+  --color-on-action: #ffffff;
+  --color-accent-text: #bea6ff;
+  --color-danger: #ff989f;
+  --color-success: #71d7aa;
+  --color-warning: #f0be70;
+  --color-scrim: rgb(4 6 11 / 0.68);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --gutter: clamp(1rem, 4vw, 3rem);
+    --space-control: calc(2 * var(--spacing));
+    --space-section: clamp(1rem, 2vw, 1.5rem);
+    --control-height: 2.5rem;
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+    --color-background: #f4f5f8;
+    --color-surface: #ffffff;
+    --color-inset: #f8f9fb;
+    --color-raised: #e9ebf1;
+    --color-line: #d9dce5;
+    --color-control: #757c8e;
+    --color-foreground: #181a22;
+    --color-muted: #565e70;
+    --color-primary: #7240dc;
+    --color-focus: #6637ca;
+    --color-action: #6e3bcd;
+    --color-action-hover: #5827b4;
+    --color-accent-text: #6131bd;
+    --color-danger: #af2539;
+    --color-success: #0b704e;
+    --color-warning: #8c500b;
+    --color-scrim: rgb(16 18 28 / 0.46);
+  }
+
+  @media (pointer: coarse) {
+    :root {
+      --control-height: 2.75rem;
+    }
+  }
+}

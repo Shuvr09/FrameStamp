@@ -1,0 +1,68 @@
+@import 'tailwindcss' source('./');
+/* Share the theme between the public site and development showcase. */
+@import './styles/tokens.css';
+@import './styles/controls.css';
+@import './styles/feedback.css';
+@import './styles/site.css';
+
+@layer base {
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font: var(--text-body)/1.5 var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+    scroll-margin-block: 0.625rem;
+  }
+
+  :where(button, select, input[type='range'], input[type='checkbox']):enabled {
+    cursor: pointer;
+  }
+
+  :disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+  }
+
+  .lucide {
+    width: var(--icon-size, 1rem);
+    height: var(--icon-size, 1rem);
+    stroke-width: 1.8;
+    flex-shrink: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  .container-page {
+    width: min(100% - 2 * var(--gutter), 70rem);
+    margin-inline: auto;
+  }
+
+  .stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--space-section);
+  }
+
+  .cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-control);
+  }
+}

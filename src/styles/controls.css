@@ -1,0 +1,197 @@
+@layer components {
+  .button,
+  .control {
+    min-height: var(--control-height);
+    border: 1px solid transparent;
+    border-radius: var(--radius-control);
+    font-size: var(--text-body);
+  }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-control);
+    padding: 0.5rem 0.875rem;
+    font-weight: 550;
+    line-height: 1.35;
+  }
+  .button[data-variant='primary'] {
+    background: var(--color-action);
+    color: var(--color-on-action);
+    &:not(:disabled):hover {
+      background: var(--color-action-hover);
+    }
+  }
+  .button[data-variant='secondary'] {
+    background: var(--color-raised);
+    border-color: var(--color-line);
+    &:enabled:hover {
+      border-color: var(--color-control);
+    }
+  }
+  .button[data-variant='outline'] {
+    border-color: var(--color-control);
+  }
+  .button:is([data-variant='outline'], [data-variant='ghost']):not(
+      :disabled
+    ):hover {
+    background: var(--color-raised);
+  }
+  .button[data-variant='destructive'] {
+    color: var(--color-danger);
+    background: color-mix(in srgb, currentColor 10%, transparent);
+    &:enabled:hover {
+      background: color-mix(in srgb, currentColor 18%, transparent);
+    }
+  }
+  .button:enabled:active {
+    box-shadow: inset 0 0 0 1px currentColor;
+  }
+  .button:disabled {
+    box-shadow: none;
+  }
+  .button[data-variant='primary']:disabled {
+    background: var(--color-raised);
+    color: var(--color-muted);
+    border-color: var(--color-line);
+    opacity: 1;
+  }
+  .button.icon-button {
+    padding: 0;
+    width: var(--control-height);
+    flex-shrink: 0;
+  }
+  .field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-control);
+    align-content: start;
+    min-width: 0;
+  }
+  .field label,
+  label.field {
+    font-size: var(--text-label);
+    font-weight: 500;
+  }
+  .control {
+    width: 100%;
+    min-width: 0;
+    padding: 0.5rem 0.75rem;
+    background: var(--color-inset);
+    border-color: var(--color-control);
+    &::placeholder {
+      color: var(--color-muted);
+    }
+    &:enabled:hover {
+      border-color: var(--color-muted);
+    }
+    &:focus {
+      border-color: var(--color-focus);
+    }
+    &[aria-invalid='true'] {
+      border-color: var(--color-danger);
+    }
+  }
+  textarea.control {
+    resize: vertical;
+  }
+  select.control {
+    appearance: none;
+    padding-inline-end: 2.5rem;
+  }
+  .slider,
+  .checkbox {
+    accent-color: var(--color-primary);
+  }
+  .slider {
+    width: 100%;
+    min-height: 1.5rem;
+  }
+  .choice {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-control);
+    min-height: 2rem;
+    cursor: pointer;
+  }
+  .checkbox {
+    width: 1.0625rem;
+    height: 1.0625rem;
+  }
+  .switch {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 1.25rem;
+    border-radius: var(--radius-pill);
+    padding: 0.1875rem;
+    background: var(--color-control);
+    &::before {
+      content: '';
+      width: 0.875rem;
+      height: 0.875rem;
+      background: var(--color-on-action);
+      border-radius: 50%;
+    }
+    &:checked {
+      background: var(--color-primary);
+      justify-content: flex-end;
+    }
+  }
+  .theme-picker {
+    display: inline-flex;
+    background: var(--color-inset);
+    border: 1px solid var(--color-line);
+    border-radius: calc(var(--radius-control) + 3px);
+    padding: 3px;
+    gap: 2px;
+    label {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-width: 2rem;
+      min-height: calc(var(--control-height) - 0.5rem);
+      padding-inline: 0.75rem;
+      cursor: pointer;
+      color: var(--color-muted);
+      font-size: var(--text-label);
+      font-weight: 500;
+      border-radius: var(--radius-control);
+      &:hover {
+        color: var(--color-foreground);
+      }
+      &:has(:checked) {
+        background: var(--color-raised);
+        color: var(--color-foreground);
+      }
+      &:has(:focus-visible) {
+        outline: 2px solid var(--color-focus);
+        outline-offset: 1px;
+      }
+    }
+  }
+  @media (pointer: coarse) {
+    .control {
+      font-size: 1rem;
+    }
+    .choice,
+    .slider {
+      min-height: var(--control-height);
+    }
+  }
+  @media (forced-colors: active) {
+    .switch {
+      appearance: auto;
+    }
+    .switch::before {
+      display: none;
+    }
+    .theme-picker label:has(:checked) {
+      border: 1px solid Highlight;
+    }
+  }
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Apply the saved palette before styles paint, even on a slow connection.
+      try {
+        if (localStorage.getItem('framestamp.theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+        }
+      } catch {
+        // Storage may be blocked. Keep the dark default.
+      }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Watermark photos with text or a logo for free in your browser. Export full-resolution images individually or in a ZIP. Your photos stay on your device."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="FrameStamp — Free Photo Watermark Editor"
+    />
+    <meta
+      property="og:description"
+      content="Add text or a logo to photos and export full-resolution copies in your browser. No uploads or account required."
+    />
+    <title>FrameStamp — Free Photo Watermark Editor</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
